@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmación de Asistencia - Boda</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fdf6f0 0%, #f5e6d8 50%, #fce4ec 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      max-width: 600px;
+      width: 100%;
+      padding: 3rem 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(212, 175, 155, 0.3);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .ornament {
+      font-size: 1.5rem;
+      color: #d4af9b;
+      letter-spacing: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #5a3e36;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: #d4af9b;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #8a7066;
+      letter-spacing: 0.15rem;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: #d4af9b;
+      margin: 1.5rem auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1rem;
+      color: #5a3e36;
+      margin-bottom: 0.6rem;
+      font-weight: 400;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid #e0d5cc;
+      border-radius: 10px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      color: #5a3e36;
+      background: #fdfcfa;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #d4af9b;
+      box-shadow: 0 0 0 3px rgba(212, 175, 155, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .radio-option {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .radio-option input[type="radio"] {
+      display: none;
+    }
+
+    .radio-option label {
+      display: block;
+      padding: 0.85rem 1rem;
+      border: 1px solid #e0d5cc;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .radio-option input[type="radio"]:checked + label {
+      background: #d4af9b;
+      border-color: #d4af9b;
+      color: white;
+    }
+
+    .radio-option label:hover {
+      border-color: #d4af9b;
+    }
+
+    .children-section {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #fdf6f0;
+      border-radius: 10px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .children-section.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .children-section label {
+      font-size: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .children-section input {
+      width: 100px;
+      padding: 0.6rem 0.8rem;
+    }
+
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #e0d5cc;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .checkbox-option:hover {
+      border-color: #d4af9b;
+    }
+
+    .checkbox-option input[type="checkbox"] {
+      accent-color: #d4af9b;
+      width: 16px;
+      height: 16px;
+    }
+
+    .checkbox-option span {
+      font-size: 0.85rem;
+      color: #5a3e36;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: #d4af9b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+      background: #c49a87;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 155, 0.35);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #b0a096;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 2rem 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .checkbox-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="ornament">✦ ✦ ✦</div>
+      <h1>Confirma tu <em>Asistencia</em></h1>
+      <p class="subtitle">Nos encantaría celebrar contigo</p>
+      <div class="divider"></div>
+    </div>
+
+    <form id="rsvpForm">
+      <!-- Nombre -->
+      <div class="form-group">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+      </div>
+
+      <!-- Asistencia -->
+      <div class="form-group">
+        <label>¿Asistirás a la boda?</label>
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" id="asisteSi" name="asistencia" value="si">
+            <label for="asisteSi">Sí, allí estaré</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="asisteNo" name="asistencia" value="no">
+            <label for="asisteNo">No podré ir</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección condicional si asiste -->
+      <div id="detallesAsistencia" class="hidden">
+
+        <!-- Autobús -->
+        <div class="form-group">
+          <label>¿Necesitarás autobús?</label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" id="busSi" name="autobus" value="si">
+              <label for="busSi">Sí, iré en autobús</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="busNo" name="autobus" value="no">
+              <label for="busNo">No, iré por mi cuenta</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hijos -->
+        <div class="form-group">
+          <label>¿Traerás hijos?</label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" id="hijosSi" name="hijos" value="si">
+              <label for="hijosSi">Sí</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="hijosNo" name="hijos" value="no">
+              <label for="hijosNo">No</label>
+            </div>
+          </div>
+          <div id="cuantosHijos" class="children-section">
+            <label for="numHijos">¿Cuántos niños?</label>
+            <input type="number" id="numHijos" name="numHijos" min="1" max="10" value="1">
+          </div>
+        </div>
+
+        <!-- Alergias -->
+        <div class="form-group">
+          <label>¿Tienes alguna alergia o intolerancia alimentaria?</label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" id="alergiaSi" name="alergia" value="si">
+              <label for="alergiaSi">Sí</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="alergiaNo" name="alergia" value="no">
+              <label for="alergiaNo">No</label>
+            </div>
+          </div>
+          <div id="detallesAlergia" class="children-section">
+            <label for="alergiaDetalle">Indica cuáles</label>
+            <textarea id="alergiaDetalle" name="alergiaDetalle" placeholder="Ej: gluten, lactosa, frutos secos..."></textarea>
+          </div>
+        </div>
+
+        <!-- Dieta especial -->
+        <div class="form-group">
+          <label>¿Sigues alguna dieta especial?</label>
+          <div class="checkbox-group">
+            <label class="checkbox-option">
+              <input type="checkbox" name="dieta" value="vegetariana">
+              <span>Vegetariana</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="dieta" value="vegana">
+              <span>Vegana</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="dieta" value="sin_gluten">
+              <span>Sin gluten</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="dieta" value="halal">
+              <span>Halal</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="dieta" value="kosher">
+              <span>Kosher</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" name="dieta" value="otra">
+              <span>Otra</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Canción -->
+        <div class="form-group">
+          <label for="cancion">¿Qué canción no puede faltar en la fiesta?</label>
+          <input type="text" id="cancion" name="cancion" placeholder="Artista - Título">
+        </div>
+
+        <!-- Mensaje -->
+        <div class="form-group">
+          <label for="mensaje">¿Algún mensaje para los novios?</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Escribe un mensaje de cariño..."></textarea>
+        </div>
+
+      </div>
+
+      <!-- Mensaje si no asiste -->
+      <div id="mensajeNoAsiste" class="hidden">
+        <div class="form-group">
+          <label for="mensajeNoAsiste">¿Algún mensaje para los novios?</label>
+          <textarea id="mensajeNoAsisteText" name="mensajeNoAsiste" placeholder="Escribe un mensaje de cariño..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Enviar Confirmación</button>
+    </form>
+
+    <div class="footer">
+      <p>Gracias por confirmar tu asistencia</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('rsvpForm');
+    const asisteSi = document.getElementById('asisteSi');
+    const asisteNo = document.getElementById('asisteNo');
+    const detallesAsistencia = document.getElementById('detallesAsistencia');
+    const mensajeNoAsiste = document.getElementById('mensajeNoAsiste');
+    const hijosSi = document.getElementById('hijosSi');
+    const hijosNo = document.getElementById('hijosNo');
+    const cuantosHijos = document.getElementById('cuantosHijos');
+    const alergiaSi = document.getElementById('alergiaSi');
+    const alergiaNo = document.getElementById('alergiaNo');
+    const detallesAlergia = document.getElementById('detallesAlergia');
+
+    // Mostrar/ocultar secciones según asistencia
+    asisteSi.addEventListener('change', () => {
+      detallesAsistencia.classList.remove('hidden');
+      mensajeNoAsiste.classList.add('hidden');
+    });
+
+    asisteNo.addEventListener('change', () => {
+      detallesAsistencia.classList.add('hidden');
+      mensajeNoAsiste.classList.remove('hidden');
+    });
+
+    // Mostrar/ocultar campo de hijos
+    hijosSi.addEventListener('change', () => {
+      cuantosHijos.classList.add('visible');
+    });
+
+    hijosNo.addEventListener('change', () => {
+      cuantosHijos.classList.remove('visible');
+    });
+
+    // Mostrar/ocultar detalles de alergia
+    alergiaSi.addEventListener('change', () => {
+      detallesAlergia.classList.add('visible');
+    });
+
+    alergiaNo.addEventListener('change', () => {
+      detallesAlergia.classList.remove('visible');
+    });
+
+    // Enviar formulario
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const data = {};
+      for (const [key, value] of formData.entries()) {
+        if (data[key]) {
+          if (Array.isArray(data[key])) {
+            data[key].push(value);
+          } else {
+            data[key] = [data[key], value];
+          }
+        } else {
+          data[key] = value;
+        }
+      }
+
+      console.log('Respuesta del formulario:', data);
+      alert('¡Gracias por confirmar! Tu respuesta ha sido registrada.');
+      form.reset();
+      detallesAsistencia.classList.add('hidden');
+      mensajeNoAsiste.classList.add('hidden');
+      cuantosHijos.classList.remove('visible');
+      detallesAlergia.classList.remove('visible');
+    });
+  </script>
+</body>
+</html>
